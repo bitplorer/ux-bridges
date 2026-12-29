@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ux-bridges"
+version = "0.1.0"
+description = "Bridges from Python to JavaScript libraries, through ux-channel."
+readme = "README.md"
+requires-python = ">=3.14"
+license = {text = "MIT"}
+authors = [{name = "bitplorer"}]
+dependencies = [
+    # The commits that ux-compose pins too, or pip refuses to install both.
+    "ux-dom @ git+https://github.com/bitplorer/ux-dom.git@6f56db795db080f12205a775f6efe588cff8d934",
+    "ux-channel[asgi] @ git+https://github.com/bitplorer/ux-channel.git@5160750099f9dc2033f8f810b2624dbc55223ad5#subdirectory=python",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "uvicorn", "websockets", "ruff==0.17.7"]
+
+[tool.ruff.lint]
+select = ["E9", "F"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ux_bridges = ["py.typed", "static/*.js"]
