@@ -21,7 +21,7 @@ DRAWN = "window.Chart && Chart.getChart(document.querySelector('canvas'))"
 class Report:
     def __init__(self) -> None:
         self.app = FastAPI()
-        self.ch = Channel.boot(self.app, config=ChannelConfig.development(
+        self.ch = Channel(self.app, config=ChannelConfig.development(
             secret="only-for-the-tests-0123456789abcdef", allow_memory_stores=True))
         self.reset()
 
