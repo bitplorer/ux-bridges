@@ -10,7 +10,6 @@
   global.uxBridges = {
     add: function (name, mount) {
       global.uxBridge.register("ux-bridges/" + name, { fills: true, mount: mount });
-      global.uxBridge.scan(document);
     },
 
     // The library that the page has loaded, or else this file, if its hash is right.
